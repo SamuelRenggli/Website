@@ -66,7 +66,11 @@ const seasons = [
 
   <div class="content wrap">
     <h1 id="hero-title" class="visually-hidden">{site.person}</h1>
-    <p class="sub">{t.hero.sub}</p>
+    <div class="intro">
+      <p class="claim">{t.hero.title}</p>
+      <p class="activities">{t.hero.activities}</p>
+      <p class="sub">{t.hero.sub}</p>
+    </div>
     <div class="actions">
       <a class="btn btn-primary" href={`${home}#kontakt`}>{t.cta}</a>
       <a class="btn btn-quiet" href={`${home}#angebot`}>{t.hero.secondary}</a>
@@ -185,11 +189,29 @@ const seasons = [
     gap: 1.5rem;
     padding-block: 8rem clamp(2rem, 5vw, 3.5rem);
   }
+  .intro {
+    display: grid;
+    gap: 0.75rem;
+    animation: fade 700ms 450ms ease both;
+  }
+  .claim {
+    max-width: 18ch;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: var(--step-3);
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .activities {
+    font-weight: 600;
+    font-size: var(--step-1);
+  }
   .sub {
     max-width: 34ch;
     font-size: var(--step-1);
     line-height: 1.45;
-    animation: fade 700ms 450ms ease both;
+    opacity: 0.9;
   }
   .actions {
     display: flex;

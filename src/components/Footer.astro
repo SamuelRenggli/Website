@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../config';
+import { site, url } from '../config';
 import { ui, localePath, type Lang } from '../i18n';
 
 interface Props {
@@ -15,7 +15,10 @@ const year = new Date().getFullYear();
   <div class="wrap grid">
     <div>
       <p class="name">{site.name}</p>
-      <p class="muted">{t.hero.kicker}</p>
+      <p class="role">
+        <span class="ivbv" role="img" aria-label="IVBV / IFMGA" style={`--ivbv: url('${url('media/ivbv.svg')}')`}></span>
+        {t.role}
+      </p>
     </div>
     <ul class="contact">
       <li>
@@ -69,6 +72,20 @@ const year = new Date().getFullYear();
     font-weight: 800;
     font-size: var(--step-2);
     text-transform: uppercase;
+  }
+  .role {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    font-weight: 600;
+  }
+  .ivbv {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    background: currentColor;
+    mask: var(--ivbv) center / contain no-repeat;
   }
   .muted {
     color: var(--muted);

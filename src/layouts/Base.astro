@@ -15,7 +15,7 @@ interface Props {
 }
 const { lang, title, overlayHeader = false } = Astro.props;
 const t = ui[lang];
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${t.hero.kicker}`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${t.role}`;
 const og = await getImage({ src: photo('freeride-sonne'), width: 1200, height: 630, format: 'jpg', fit: 'cover' });
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const other = new URL(switchPath(lang, Astro.url.pathname), Astro.site);
@@ -52,7 +52,7 @@ const other = new URL(switchPath(lang, Astro.url.pathname), Astro.site);
         ...(site.phone && { telephone: site.phone }),
         sameAs: site.instagram ? [site.instagram] : undefined,
         founder: { '@type': 'Person', name: site.person, jobTitle: t.role },
-        areaServed: 'Schweizer Alpen',
+        areaServed: 'CH',
       })}
     />
   </head>

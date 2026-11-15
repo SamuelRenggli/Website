@@ -17,7 +17,8 @@ const t = ui[lang].about;
     <div class="text">
       <h2 id="about-title">{t.title}</h2>
       <p class="lede">{t.lede}</p>
-      {t.paragraphs.map((p) => <p>{p}</p>)}
+      {/* data-nosnippet: Google takes the search snippet from the meta description instead of the bio */}
+      {t.paragraphs.map((p) => <p data-nosnippet>{p}</p>)}
       <a class="btn btn-quiet" href={`${localePath(lang)}#kontakt`}>{ui[lang].cta}</a>
     </div>
   </div>

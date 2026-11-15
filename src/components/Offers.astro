@@ -2,7 +2,7 @@
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { winter, summer } from '../data/offers';
-import { site } from '../config';
+import { site, url } from '../config';
 import { ui, localePath, type Lang } from '../i18n';
 
 interface Props {
@@ -18,44 +18,23 @@ const seasons = [
 
 <section class="offers section" id="angebot" aria-labelledby="offers-title">
   <div class="wrap">
-    <div class="head">
-      <h2 id="offers-title">{t.offers.title}</h2>
-      <div class="switch" role="tablist" aria-label={t.offers.seasonLabel} data-tabs>
-        {
-          seasons.map((s, i) => (
-            <button
-              type="button"
-              role="tab"
-              id={`tab-${s.id}`}
-              aria-controls={`panel-${s.id}`}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              tabindex={i === 0 ? 0 : -1}
-            >
-              <Icon name={s.icon} />
-              {s.label}
-            </button>
-          ))
-        }
-      </div>
-    </div>
+    <h2 id="offers-title">{t.offers.title}</h2>
 
     {
-      seasons.map((s, i) => (
-        <div class="panel" role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} hidden={i !== 0}>
-          {s.offers.map((o, n) => (
-            <article class={`offer offer-${n + 1}`}>
-              <Photo
-                slug={o.photo}
-                alt={o.alt[lang]}
-                sizes={n === 0 || n === 3 ? '(max-width: 760px) 100vw, 58vw' : '(max-width: 760px) 100vw, 40vw'}
-              />
-              <div class="body">
-                <h3>{o.title[lang]}</h3>
-                <p class="season">{o.season[lang]}</p>
-                <p>{o.text[lang]}</p>
-              </div>
-            </article>
-          ))}
+      seasons.map((s) => (
+        <div class="group" id={`angebot-${s.id}`} aria-labelledby={`season-${s.id}`} role="group">
+          <h3 class="season" id={`season-${s.id}`}>
+            <Icon name={s.icon} />
+            {s.label}
+          </h3>
+          <ul class="list" style={`--n: ${s.offers.length}`}>
+            {s.offers.map((o) => (
+              <li class="offer">
+                <Photo slug={o.photo} alt={o.alt[lang]} sizes="(max-width: 760px) 50vw, 25vw" />
+                <h4>{o.title[lang]}</h4>
+              </li>
+            ))}
+          </ul>
         </div>
       ))
     }
@@ -64,11 +43,14 @@ const seasons = [
       <div class="note-text">
         <p class="note-main">{t.offers.note}</p>
         <p>
+          {`${t.offers.agenda} `}<a href={site.agendaUrl} target="_blank" rel="noopener" data-agenda>{t.offers.agendaLink}</a>
+        </p>
+        <p>
           <strong>{`${t.offers.rates}: `}</strong>{`${t.offers.ratesText} `}<a
-            href={site.ratesUrl}
+            href={url(site.summitRatesPdf)}
             target="_blank"
             rel="noopener">{t.offers.ratesLink}</a
-          >{', '}<a href={t.offers.avbUrl} target="_blank" rel="noopener">{t.offers.avbLink}</a>
+          >{`. ${t.offers.ratesGroups} `}<a href={t.offers.avbUrl} target="_blank" rel="noopener">{t.offers.avbLink}</a>
         </p>
       </div>
       <a class="btn btn-primary" href={`${localePath(lang)}#kontakt`}>{t.cta}</a>
@@ -77,117 +59,48 @@ const seasons = [
 </section>
 
 <script>
-  import { getSeason, setSeason, onSeason } from '../season';
-
-  const tablist = document.querySelector<HTMLElement>('[data-tabs]')!;
-  const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-
-  // Tab ids are German (#tab-sommer), season names English
-  const tabFor = (season: string) => tabs[season === 'summer' ? 1 : 0];
-
-  const select = (tab: HTMLButtonElement, focus = true) => {
-    for (const t of tabs) {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
-    }
-    if (focus) tab.focus();
-    setSeason(tab === tabs[1] ? 'summer' : 'winter');
-  };
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]);
-      }
-    });
-  });
-
-  // Open the season the hero shows (by date or chosen there)
-  select(tabFor(getSeason()), false);
-  onSeason((season) => select(tabFor(season), false));
+  // Open the agenda at today's date (local time, YYYY-MM-DD)
+  const link = document.querySelector<HTMLAnchorElement>('[data-agenda]');
+  if (link) {
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const u = new URL(link.href);
+    u.searchParams.set('start', today);
+    link.href = u.toString();
+  }
 </script>
 
 <style>
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1.5rem;
+  h2 {
     margin-bottom: clamp(2rem, 5vw, 3.5rem);
   }
-  .switch {
-    display: inline-flex;
-    padding: 0.3rem;
-    border-radius: var(--pill);
-    background: var(--surface);
+  .group + .group {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
   }
-  .switch button {
-    display: inline-flex;
+  .season {
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 1.25rem;
-    border: 0;
-    border-radius: var(--pill);
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-      background-color 180ms ease,
-      color 180ms ease;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    font-size: var(--step-2);
   }
-  .switch button[aria-selected='true'] {
-    background: var(--signal);
-    color: var(--on-signal);
-  }
-
-  /* Asymmetric 2x2: wide + narrow, then narrow + wide */
-  .panel {
+  .list {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: clamp(2.5rem, 5vw, 4rem) var(--gutter);
-    animation: show 380ms ease both;
-  }
-  .offer-1,
-  .offer-4 {
-    grid-column: span 7;
-  }
-  .offer-2,
-  .offer-3 {
-    grid-column: span 5;
-  }
-  .offer-2 {
-    margin-top: clamp(0rem, 8vw, 7rem);
+    grid-template-columns: repeat(var(--n), 1fr);
+    gap: var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .offer :global(img) {
     width: 100%;
-    height: clamp(16rem, 34vw, 32rem);
+    aspect-ratio: 4 / 5;
+    height: auto;
     object-fit: cover;
   }
-  .offer-2 :global(img),
-  .offer-3 :global(img) {
-    height: clamp(16rem, 28vw, 26rem);
-  }
-  .body {
-    display: grid;
-    gap: 0.4rem;
-    max-width: 52ch;
-    padding-top: 1.25rem;
-  }
-  .season {
-    color: var(--muted);
-    font-size: var(--step--1);
-    font-weight: 500;
-  }
-  .body p:last-child {
-    margin-top: 0.4rem;
+  .offer h4 {
+    padding-top: 0.9rem;
+    font-size: var(--step-1);
   }
 
   .note {
@@ -213,19 +126,9 @@ const seasons = [
     line-height: 1.4;
   }
 
-  @keyframes show {
-    from {
-      opacity: 0;
-    }
-  }
-
   @media (max-width: 760px) {
-    .offer-1,
-    .offer-2,
-    .offer-3,
-    .offer-4 {
-      grid-column: 1 / -1;
-      margin-top: 0;
+    .list {
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

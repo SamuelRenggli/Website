@@ -9,7 +9,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = ui[lang].contact;
-const options = [...winter, ...summer].map((o) => o.title[lang]);
+const options = [...new Set([...winter, ...summer].map((o) => o.title[lang]))];
 // Texts the browser script needs
 const messages = {
   mailOpened: t.mailOpened,

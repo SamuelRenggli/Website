@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../config';
+import { site, url } from '../config';
 import { ui, localePath, switchPath, type Lang } from '../i18n';
 
 interface Props {
@@ -20,9 +20,12 @@ const otherLang = lang === 'de' ? 'en' : 'de';
 const otherHref = switchPath(lang, Astro.url.pathname);
 ---
 
-<header class="header" data-overlay={overlay ? '' : undefined} data-header>
+<header class="header" style={`--ivbv: url('${url('media/ivbv.svg')}')`} data-overlay={overlay ? '' : undefined} data-header>
   <div class="bar wrap">
-    <a class="brand" href={home}>{site.name}<span class="role">{t.role}</span></a>
+    <a class="brand" href={home}>
+      <span class="ivbv" role="img" aria-label="IVBV / IFMGA"></span>
+      {site.name}<span class="role">{t.role}</span>
+    </a>
     <nav aria-label={t.navLabel}>
       <ul class="links">
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -115,6 +118,9 @@ const otherHref = switchPath(lang, Astro.url.pathname);
     height: 4.25rem;
   }
   .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     margin-right: auto;
     font-family: var(--display);
     font-weight: 800;
@@ -123,8 +129,14 @@ const otherHref = switchPath(lang, Astro.url.pathname);
     text-transform: uppercase;
     text-decoration: none;
   }
+  .ivbv {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: currentColor;
+    mask: var(--ivbv) center / contain no-repeat;
+  }
   .role {
-    margin-left: 0.6rem;
     font-family: var(--font);
     font-size: 0.9375rem;
     font-weight: 500;
@@ -200,22 +212,6 @@ const otherHref = switchPath(lang, Astro.url.pathname);
     text-transform: uppercase;
     text-decoration: none;
   }
-  .role {
-    margin-left: 0.6rem;
-    font-family: var(--font);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-    white-space: nowrap;
-    opacity: 0.8;
-  }
-  @media (max-width: 480px) {
-    .role {
-      display: none;
-    }
-  }
-
   @media (max-width: 860px) {
     .bar {
       gap: 1.25rem;
