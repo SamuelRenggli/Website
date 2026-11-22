@@ -86,7 +86,8 @@ const seasons = [
   }
   .list {
     display: grid;
-    grid-template-columns: repeat(var(--n), 1fr);
+    /* minmax(0, …): a long word must not widen its column past the screen */
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     gap: var(--gutter);
     margin: 0;
     padding: 0;
@@ -101,6 +102,8 @@ const seasons = [
   .offer h4 {
     padding-top: 0.9rem;
     font-size: var(--step-1);
+    hyphens: auto; /* "Mehrseillängenklettern" breaks with a hyphen on phones */
+    overflow-wrap: break-word;
   }
 
   .note {
@@ -128,7 +131,7 @@ const seasons = [
 
   @media (max-width: 760px) {
     .list {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>
