@@ -27,7 +27,7 @@ const seasons = [
             <Icon name={s.icon} />
             {s.label}
           </h3>
-          <ul class="list" style={`--n: ${s.offers.length}`}>
+          <ul class="list" style={`--n: ${s.offers.length > 4 ? Math.ceil(s.offers.length / 2) : s.offers.length}`}>
             {s.offers.map((o) => (
               <li class="offer">
                 <Photo slug={o.photo} alt={o.alt[lang]} sizes="(max-width: 760px) 50vw, 25vw" />
@@ -50,7 +50,7 @@ const seasons = [
             href={url(site.summitRatesPdf)}
             target="_blank"
             rel="noopener">{t.offers.ratesLink}</a
-          >{`. ${t.offers.ratesGroups} `}<a href={t.offers.avbUrl} target="_blank" rel="noopener">{t.offers.avbLink}</a>
+          >{`. `}<a href={t.offers.avbUrl} target="_blank" rel="noopener">{t.offers.avbLink}</a>
         </p>
       </div>
       <a class="btn btn-primary" href={`${localePath(lang)}#kontakt`}>{t.cta}</a>

@@ -49,6 +49,10 @@ PHOTOS = {
     'Hochtour Coazhütte-2111.jpg': 'grat-coaz',
     'Negative0-18-17A(1).jpg': 'bergtour-see',
     'Hochtour Coazhütte-2146.jpg': 'kurs-felsstufe',
+    'Gratklettern.jpg': 'gratklettern',
+    'Mehrseillängenklettern.jpg': 'mehrseillaengen',
+    'Sportklettern.jpg': 'sportklettern',
+    'Climb&Fly.jpg': 'climb-and-fly',
     # gallery
     '20190420_042359548_iOS.jpg': 'panorama-morgen',
     '20250717_090322.jpg': 'gletscher-lachen',

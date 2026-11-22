@@ -37,14 +37,41 @@ export const winter: Offer[] = [
 
 export const summer: Offer[] = [
   {
-    title: { de: 'Hochtouren', en: 'Alpine tours' },
+    title: { de: 'Hochtouren', en: 'Mountaineering' },
     photo: 'hochtour-gletscher',
     alt: { de: 'Seilschaft quert einen zerklüfteten Gletscher', en: 'Roped team crossing a crevassed glacier' },
   },
   {
-    title: { de: 'Klettern', en: 'Climbing' },
-    photo: 'gratkletterei',
-    alt: { de: 'Bergsteiger klettern über einen Felsgrat', en: 'Climbers on a rocky ridge' },
+    title: { de: 'Gratklettern', en: 'Ridge climbing' },
+    photo: 'gratklettern',
+    alt: {
+      de: 'Seilschaft klettert über einen Granitgrat vor tiefblauem Himmel',
+      en: 'Roped climber on a granite ridge against a deep blue sky',
+    },
+  },
+  {
+    title: { de: 'Mehrseillängenklettern', en: 'Multi-pitch climbing' },
+    photo: 'mehrseillaengen',
+    alt: {
+      de: 'Kletterer mit Rucksack an einer steilen Felsplatte hoch über einem Gletscher',
+      en: 'Climber with a backpack on a steep rock slab high above a glacier',
+    },
+  },
+  {
+    title: { de: 'Sportklettern', en: 'Sport climbing' },
+    photo: 'sportklettern',
+    alt: {
+      de: 'Person mit rotem Helm klettert an einer senkrechten Felswand vor blauem Himmel',
+      en: 'Climber in a red helmet on a vertical rock face against a blue sky',
+    },
+  },
+  {
+    title: { de: 'Climb & Fly', en: 'Climb & Fly' },
+    photo: 'climb-and-fly',
+    alt: {
+      de: 'Blick vom Gleitschirm auf einen vergletscherten Gipfel',
+      en: 'View from a paraglider onto a glaciated summit',
+    },
   },
   {
     title: { de: 'Ausbildungskurse', en: 'Training courses' },
