@@ -20,24 +20,26 @@ const seasons = [
   <div class="wrap">
     <h2 id="offers-title">{t.offers.title}</h2>
 
-    {
-      seasons.map((s) => (
-        <div class="group" id={`angebot-${s.id}`} aria-labelledby={`season-${s.id}`} role="group">
-          <h3 class="season" id={`season-${s.id}`}>
-            <Icon name={s.icon} />
-            {s.label}
-          </h3>
-          <ul class="list" style={`--n: ${s.offers.length > 4 ? Math.ceil(s.offers.length / 2) : s.offers.length}`}>
-            {s.offers.map((o) => (
-              <li class="offer">
-                <Photo slug={o.photo} alt={o.alt[lang]} sizes="(max-width: 760px) 50vw, 25vw" />
-                <h4>{o.title[lang]}</h4>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+    <div class="seasons">
+      {
+        seasons.map((s) => (
+          <div class="group" id={`angebot-${s.id}`} aria-labelledby={`season-${s.id}`} role="group">
+            <h3 class="season" id={`season-${s.id}`}>
+              <Icon name={s.icon} />
+              {s.label}
+            </h3>
+            <ul class="list">
+              {s.offers.map((o) => (
+                <li class="offer">
+                  <Photo slug={o.photo} alt={o.alt[lang]} sizes="(max-width: 760px) 50vw, 33vw" />
+                  <h4>{o.title[lang]}</h4>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
 
     <div class="note" id="tarife">
       <div class="note-text">
@@ -74,8 +76,14 @@ const seasons = [
   h2 {
     margin-bottom: clamp(2rem, 5vw, 3.5rem);
   }
-  .group + .group {
-    margin-top: clamp(2.5rem, 5vw, 4rem);
+  .seasons {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  /* The season picked in the hero (html[data-season], set before render) comes first */
+  :global(html[data-season='summer']) #angebot-sommer {
+    order: -1;
   }
   .season {
     display: flex;
@@ -87,7 +95,8 @@ const seasons = [
   .list {
     display: grid;
     /* minmax(0, …): a long word must not widen its column past the screen */
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    /* Same column count for both seasons, so winter and summer photos are the same size */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gutter);
     margin: 0;
     padding: 0;
